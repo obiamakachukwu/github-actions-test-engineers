@@ -23,3 +23,22 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+
+
+#1. Which runner GitHub provisioned.
+#     Current runner version: '2.338.2'
+#2. What the checkout action actually did.
+#     Retrieved repository's code and made it available inside the GitHub Actions runner so subsequent workflow steps can use it. Without this step, the runner wouldn't automatically have project files.
+#3. Whether npm installed any dependencies.
+#     npm did not fail to exucute but no new dependencies were installed because there was no external dependecies to install
+#4. How GitHub executed your test.
+#     GitHub Actions executes the shell command in the runner's environment. Since the runner uses Ubuntu, the shell is Bash.
+#     Note: 
+#     - GitHub Actions executes npm test 
+#     - npm reads the test script in package.json
+#     - Node.js executes node --test
+#     - Node.js discovers and executes your test file
+#     - The test runner reports the result
+#5. What indicates that the workflow succeeded or failed
+#     The success or failure of a step but note that for the current workflow, if npm test exits with a non-zero exit code, GitHub Actions normally marks that step as failed. Since a job depends on successful completion of its steps, the job and workflow will also fail. This is how CI helps prevent broken changes from going unnoticed.
