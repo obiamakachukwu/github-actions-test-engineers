@@ -1,0 +1,21 @@
+{
+  "name": "github-actions-test-engineers",
+  "version": "1.0.0",
+  "description": "Hands-on practice with github actions and ci/cd for test automation",
+  "main": "index.js",
+  "scripts": {
+  "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/obiamakachukwu/github-actions-test-engineers.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/obiamakachukwu/github-actions-test-engineers/issues"
+  },
+  "homepage": "https://github.com/obiamakachukwu/github-actions-test-engineers#readme"
+}
