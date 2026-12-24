@@ -1,0 +1,25 @@
+#.yml extension indicates that a file contains YAML configuration
+#YAML is a human-readable data serialization format. 
+#In this context, it is being usedto describe how GitHub should execute the automation
+
+
+name: Build and Test
+
+on:
+  push:
+    branches: 
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
