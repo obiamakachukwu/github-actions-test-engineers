@@ -1,14 +1,20 @@
 #.yml extension indicates that a file contains YAML configuration
 #YAML is a human-readable data serialization format. 
-#In this context, it is being usedto describe how GitHub should execute the automation
+#In this context, it is being used to describe how GitHub should execute the automation
+
 
 
 name: Build and Test
 
 on:
   push:
-    branches: 
+    branches:
       - main
+
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
 
 jobs:
   build:
