@@ -1,0 +1,43 @@
+name: iRecharge Regression Tests
+
+on:
+  push:
+    branches:
+      - main
+      - feat/irecharge-selenium-e2e
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  regression:
+    name: Run Regression Tests
+    runs-on: ubuntu-latest
+    env:
+      TEST_ENV: ${{ vars.TEST_ENV }}
+      DEV_BASE_URL: ${{ vars.DEV_BASE_URL }}
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PHONE: ${{ secrets.TEST_USER_PHONE }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+
+    defaults:
+      run:
+        working-directory: ./irecharge-selenium-e2e
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: irecharge-selenium-e2e/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run regression tests
+        run: npm run test:regression -- --runInBand
