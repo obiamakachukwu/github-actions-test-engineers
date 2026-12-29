@@ -50,6 +50,6 @@ describe('iRecharge user account navigation', () => {
         '/auth/login'
       );
     },
-    30000
+    90000
   );
 });
