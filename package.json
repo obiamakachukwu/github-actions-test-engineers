@@ -4,7 +4,7 @@
   "description": "Hands-on practice with github actions and ci/cd for test automation",
   "main": "index.js",
   "scripts": {
-  "test": "node --test"
+  "test": "node --test tests/basic.happy-path.test.js tests/basic.negative-path.test.js"
   },
   "repository": {
     "type": "git",
