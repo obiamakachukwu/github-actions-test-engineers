@@ -143,31 +143,31 @@ async waitForElementVisible(locator: By, timeout = 10000) {
     throw lastError;
   }
 
-  async waitForOverlayToDisappear(timeout = 10000): Promise<void> {
+async waitForOverlayToDisappear(timeout = 10000): Promise<void> {
+  let blocker = '';
+  try {
     await this.driver.wait(async () => {
       const overlays = await this.driver.findElements(
         By.css('div[data-state="open"].fixed.z-50')
       );
       for (const overlay of overlays) {
         try {
-          if (!(await overlay.isDisplayed())) {
-            continue;
-          }
-          const pointerEvents = await overlay.getCssValue('pointer-events');
-          if (pointerEvents !== 'none') {
-            return false;
-          }
+          if (!(await overlay.isDisplayed())) continue;
+          if ((await overlay.getCssValue('pointer-events')) === 'none') continue;
+          const html = await overlay.getAttribute('outerHTML');
+          blocker = (html ?? 'unknown element').slice(0, 500);
+          return false;
         } catch (err) {
-          if (err instanceof error.StaleElementReferenceError) {
-            continue;
-          }
-          Logger.error('[BasePage] Overlay check failed:', err);
-          throw err;
+          if (!(err instanceof error.StaleElementReferenceError)) throw err;
         }
       }
       return true;
     }, timeout);
+  } catch (err) {
+    if (!blocker) throw err;
+    throw new Error(`Overlay still open after ${timeout}ms: ${blocker}`);
   }
+}
 
   async acceptCookiesIfPresent(timeout = 10000): Promise<void> {
     const locator = By.xpath("//button[normalize-space()='Accept all cookies']");
