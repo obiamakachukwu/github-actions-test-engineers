@@ -16,7 +16,7 @@ export class LoginPage extends BasePage {
   private readonly loginButtonLocator = By.xpath("//button[normalize-space()='Login']");
 
   private readonly SHORT_TIMEOUT = 30000;
-  private readonly LONG_TIMEOUT = 120000;
+  private readonly LONG_TIMEOUT = 90000;
 
   async verifyPageLoaded(): Promise<void> {
     Logger.log('[LoginPage] Verifying login page...');
