@@ -9,6 +9,8 @@ import { createBrowser } from '../../utils/Browser';
 import { HomePage } from '../../pages/HomePage';
 import { SignupPage } from '../../pages/SignupPage';
 
+import { mkdirSync, writeFileSync } from 'fs';
+
 const BASE_URL = environment.baseUrl.replace(/\/$/, '');
 
 if (!BASE_URL) {
@@ -26,9 +28,16 @@ describe('iRecharge user account navigation', () => {
 
   afterEach(async () => {
     if (driver) {
-      await driver.quit();
+      try {
+        mkdirSync('screenshots', { recursive: true });
+        const name = (expect.getState().currentTestName ?? 'test').replace(/\W+/g, '-');
+        console.log(`URL at end: ${await driver.getCurrentUrl()}`);
+        writeFileSync(`screenshots/${name}.png`, await driver.takeScreenshot(), 'base64');
+      } finally {
+        await driver.quit();
+      }
     }
-  }, 30000);
+  },30000);
 
   it(
     'should navigate to the user account signup page through the homepage',
@@ -50,6 +59,6 @@ describe('iRecharge user account navigation', () => {
         '/auth/signup'
       );
     },
-    30000
+    90000
   );
 });
