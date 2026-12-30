@@ -130,14 +130,14 @@ async goToUserAccountLogin(): Promise<void> {
     await this.closeBlockingDismissOverlayIfPresent();
 
     await this.clickElementWithRetry(this.createAccountLocator, 5);
-    await this.waitForElementVisible(this.userAccountSignupLocator, 120000);
+    await this.waitForElementVisible(this.userAccountSignupLocator, 20000);
     Logger.log('[HomePage] Create Account menu opened.');
   }
 
   async goToUserAccountSignup(): Promise<void> {
     await this.openCreateAccountMenu();
     await this.clickElementWithRetry(this.userAccountSignupLocator, 5);
-    await this.verifyUrlContains('/auth/signup', 120000);
+    await this.verifyUrlContains('/auth/signup', 20000);
     Logger.log('[HomePage] Navigated to /auth/signup.');
   }
 }

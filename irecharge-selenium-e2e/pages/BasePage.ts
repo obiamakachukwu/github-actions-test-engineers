@@ -169,25 +169,26 @@ async waitForElementVisible(locator: By, timeout = 10000) {
     }, timeout);
   }
 
-  async acceptCookiesIfPresent(): Promise<void> {
-    const cookieButtons = await this.driver.findElements(
-      By.xpath("//button[normalize-space()='Accept all cookies']")
-    );
-    for (const cookieButton of cookieButtons) {
-      try {
-        if (!(await cookieButton.isDisplayed())) {
-          continue;
-        }
-        await cookieButton.click();
-        await this.waitForOverlayToDisappear();
-        break;
-      } catch (err) {
-        if (!(err instanceof error.StaleElementReferenceError)) {
-          Logger.error('[BasePage] Accept cookies failed:', err);
-          throw err;
-        }
-      }
+  async acceptCookiesIfPresent(timeout = 10000): Promise<void> {
+    const locator = By.xpath("//button[normalize-space()='Accept all cookies']");
+
+    let button;
+    try {
+      button = await this.waitForElementVisible(locator, timeout);
+    } catch {
+      Logger.log('[BasePage] No cookie banner appeared.');
+      return;
     }
+
+    await button.click();
+    await this.driver.wait(async () => {
+      const buttons = await this.driver.findElements(locator);
+      const visible = await Promise.all(
+        buttons.map((b) => b.isDisplayed().catch(() => false))
+      );
+      return !visible.includes(true);
+    }, 10000, 'Cookie banner did not close');
+    await this.waitForOverlayToDisappear();
   }
 
   async verifyUrlContains(expectedPath: string, timeout = 120000): Promise<void> {

@@ -68,7 +68,7 @@ export class LoginPage extends BasePage {
       throw new Error("Missing login credentials: TEST_USER_EMAIL or TEST_USER_PASSWORD not set");
     }
 
-    Logger.log(`[LoginPage] signIn called with username=${username}, password=${password ? '***' : '(empty)'}`);
+    Logger.log(`[LoginPage] signIn called, password=${password ? '***' : '(empty)'}`);
 
     await this.enterUsername(username);
     await this.enterPassword(password);
